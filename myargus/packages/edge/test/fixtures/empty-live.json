@@ -1,0 +1,21 @@
+{
+  "capturedAt": "2026-11-21T00:00:00Z",
+  "deployed": {
+    "pages": [
+      "myargus",
+      "reader"
+    ],
+    "workers": [
+      "reader-api"
+    ]
+  },
+  "dns": [],
+  "pagesDomains": [],
+  "workerDomains": [],
+  "workerRoutes": [],
+  "access": [],
+  "analytics": {
+    "windowDays": 30,
+    "hosts": {}
+  }
+}

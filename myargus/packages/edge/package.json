@@ -1,0 +1,30 @@
+{
+  "name": "@myargus/edge",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "plan": "tsx src/cli.ts",
+    "routes": "tsx src/routes-cli.ts",
+    "complete": "tsx src/complete-cli.ts",
+    "links": "tsx src/links-cli.ts"
+  },
+  "dependencies": {
+    "js-yaml": "^4.3.2",
+    "smol-toml": "^1.9.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.20.5",
+    "@vitest/coverage-v8": "4.1.12",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

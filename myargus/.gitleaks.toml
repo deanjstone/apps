@@ -1,0 +1,25 @@
+# The scrub scan: gitleaks' default rules plus the personal-data rules in
+# scripts/public-safe.gitleaks.toml. This private repo holds the values its apps deploy with, so the
+# two allowlists below let exactly those through. `scripts/cut-scrub.sh` replaces this file in the
+# public copy with one that only extends the shared rules.
+title = "myargus scrub rules"
+
+[extend]
+path = "scripts/public-safe.gitleaks.toml"
+
+[[rules]]
+id = "tailnet-hostname"
+
+[[rules.allowlists]]
+description = "The vendored links registry carries the live tailnet host"
+paths = [
+  '''(?:^|/)links\.json$''',
+  '''(?:^|/)src/lib/links\.ts$''',
+]
+
+[[rules]]
+id = "jwt"
+
+[[rules.allowlists]]
+description = "The Supabase anon key (public by design: the browser bundle ships it) in the low-stock cron migration, which has run and is never edited"
+paths = ['''supabase/migrations/20260702000000_schedule_low_stock_alert\.sql$''']

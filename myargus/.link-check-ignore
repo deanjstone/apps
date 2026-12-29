@@ -1,0 +1,9 @@
+# Prose that names hosts to explain the system, and applied migrations (never edited after
+# they run). Everything that builds a URL or configures a host goes through the registry.
+docs/diagrams/**
+packages/db/migrations/**
+supabase/migrations/**
+# The edge registry is the owner of every hostname: its YAML names hosts by design.
+edge/**
+# The legacy route list names the api routes an app config still carries, by hostname.
+packages/edge/legacy-routes.txt

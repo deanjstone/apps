@@ -1,0 +1,5 @@
+{"success":true,"errors":[],"messages":[],"result":[
+{"id":"p1","name":"myargus","subdomain":"project.pages.dev","domains":["project.pages.dev","example.invalid"],"production_branch":"deploy"},
+{"id":"p2","name":"reader","subdomain":"reader.pages.dev","domains":["reader.pages.dev","reader.example.invalid"],"production_branch":"deploy"},
+{"id":"p3","name":"stockade","subdomain":"stockade.pages.dev","domains":["stockade.pages.dev"],"production_branch":"deploy"}
+],"result_info":{"page":1,"per_page":10,"count":3,"total_count":3,"total_pages":1}}

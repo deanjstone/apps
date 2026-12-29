@@ -1,0 +1,45 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "argus-agent-email",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "observability": {
+    "enabled": true
+  },
+
+  // D1: message metadata + FTS5 search index. Real database, created in
+  // Stage 4 (live provisioning) via `wrangler d1 create argus-agent-email`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "argus-agent-email",
+      // Placeholder: private, filled at deploy by scripts/fill-config.mjs (see the root .env.example).
+      "database_id": "${LEGACY_D1_DATABASE_ID}",
+      "migrations_dir": "./migrations"
+    }
+  ],
+
+  // Every inbound message is also forwarded here, so the shared inbox is
+  // readable from a normal mail client without going through email-mcp.
+  // Must be a *verified* destination address on the Cloudflare account —
+  // Email Routing silently refuses to deliver to an unverified one.
+  // Unset it to turn forwarding off; the worker skips forward() when absent.
+  // The address is private: a placeholder, filled at deploy like the database id above.
+  "vars": {
+    "FORWARD_ADDRESS": "${FORWARD_ADDRESS}"
+  },
+
+  // R2: one object per message, full raw MIME.
+  "r2_buckets": [
+    {
+      "binding": "MAIL_BUCKET",
+      "bucket_name": "argus-agent-email"
+    }
+  ]
+
+  // Email Routing itself (the shared inbox address -> this Worker) is configured on
+  // the owner's zone via the Cloudflare dashboard/API in Stage 4 — it is
+  // not a wrangler.jsonc concept the way HTTP `routes` are.
+}

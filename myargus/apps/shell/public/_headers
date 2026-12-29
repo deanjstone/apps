@@ -1,0 +1,19 @@
+# HTML entry points must never be served from edge cache so users always
+# get the index.html for the current deployment (which references the
+# content-hashed bundle of that deployment).
+/index.html
+  Cache-Control: no-store
+
+/reader/index.html
+  Cache-Control: no-store
+
+# The SW file itself must be re-fetched on every load so the browser can
+# detect updates. no-store would prevent SW installation; no-cache is
+# correct here — the browser caches it but always validates before using.
+/reader/sw.js
+  Cache-Control: no-cache
+
+# The kill switch that retires the old standalone knowledge worker: installed copies
+# must see it, so it is revalidated on every visit.
+/knowledge/sw.js
+  Cache-Control: no-cache

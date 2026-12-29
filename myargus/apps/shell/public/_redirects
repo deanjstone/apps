@@ -1,0 +1,25 @@
+# Deep links into the apps merged under example.invalid: one rule per route in each
+# app's src/App.tsx, rewriting to the app's directory. Pages silently ignores
+# `/<app>/* /<app>/index.html 200` (and `/* /index.html 200`) as an infinite
+# loop, and a `/<app>/*` rewrite would shadow the app's assets, since _redirects
+# applies before static files. apps/shell/redirects.test.ts checks
+# these rules against Pages' parser. Everything unmatched falls back to the
+# shell's /index.html through Pages' SPA mode (there is no top-level 404.html).
+# Static rules come before splats: Pages counts every rule after the first splat
+# against the 100-rule dynamic limit.
+
+# reader
+/reader/signin /reader/ 200
+/reader/settings /reader/ 200
+
+# briefings, jobs and knowledge are modules of the shell (/briefings with the day a ?date= query,
+# /jobs with the role a ?role= query, /knowledge with its own routes): the SPA fallback below
+# serves /briefings, /briefings/ and a deep link, so they need no rule. Only /knowledge/sw.js, the kill switch of the
+# retired standalone worker, is a file there.
+
+# The GitHub app was retired for the private-repo ops hub.
+/github https://ops.example.invalid/ 301
+
+# Splat rules.
+/reader/article/* /reader/ 200
+/github/* https://ops.example.invalid/ 301

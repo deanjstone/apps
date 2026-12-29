@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.turbo/
+.wrangler/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+.DS_Store
+coverage/
+# Supabase CLI link cache, written by `pnpm --filter @myargus/db gen`
+**/supabase/.temp/
+deploy-dist/

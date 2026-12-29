@@ -1,0 +1,22 @@
+name = "jobs-api"
+main = "src/index.ts"
+compatibility_date = "2026-03-24"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+SUPABASE_URL = "https://project-ref.supabase.co"
+# Hostname of the Cloudflare tunnel in front of the self-hosted roles server
+# (roles-api), behind Cloudflare Access.
+JOBS_ORIGIN_HOST = "jobs-origin.example.invalid"
+# Comma-separated Supabase user ids allowed to read the roles. Empty allows nobody.
+ALLOWED_USER_IDS = ""
+
+[[routes]]
+pattern = "api.example.invalid/jobs/*"
+zone_name = "example.invalid"
+
+# Secrets, set with `wrangler secret put` (not created by this ticket):
+#   SUPABASE_JWT_SECRET
+#   CF_ACCESS_CLIENT_ID
+#   CF_ACCESS_CLIENT_SECRET

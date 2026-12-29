@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  myargus:
+    name: myargus
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: myargus
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: myargus/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y bats jq ripgrep
+      - run: pnpm install --frozen-lockfile
+      - run: CHECK_SCOPE=all NODE_OPTIONS=--max-old-space-size=1536 bash scripts/check.sh
+
+  sparky:
+    name: sparky
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sparky
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: sparky/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: NODE_OPTIONS=--max-old-space-size=1536 pnpm run check
+
+  atto:
+    name: atto
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: atto
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: atto/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get update && sudo apt-get install -y bats
+      - run: pnpm install --frozen-lockfile
+      - run: NODE_OPTIONS=--max-old-space-size=1536 bash scripts/check.sh
+
+  email:
+    name: email
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: email
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: email/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: NODE_OPTIONS=--max-old-space-size=1536 bash scripts/check.sh

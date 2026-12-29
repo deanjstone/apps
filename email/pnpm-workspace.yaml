@@ -1,0 +1,20 @@
+packages:
+  - 'apps/*'
+
+# Transitive pins for the open security advisories:
+# each floor is the first patched version Dependabot names, within the same major.
+overrides:
+  cross-spawn: ^7.1.1
+  sharp: ^0.35.5
+  undici: ^7.30.2
+  ws: ^8.23.0
+  zod: ^4.6.6
+  postcss-selector-parser: ^7.1.8
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+  # Pulled in by agents -> mimetext -> @babel/runtime-corejs3. Its postinstall
+  # only prints a funding banner.
+  core-js-pure: false

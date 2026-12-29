@@ -1,0 +1,14 @@
+# Every 15 minutes (ADR-006, Amendment 3: the owner chose 15 minutes on 29 Nov 2026, 18:05 local time).
+# Each run wakes the car's telematics unit, so this is a battery trade-off: twice the wake-ups
+# of the old 30-minute poll while parked (12 V drain), and more BYD `1008 service busy`
+# refusals are possible. Do not shorten it further without a reason.
+[Unit]
+Description=atto1 BYD collector, every 15 minutes
+
+[Timer]
+OnCalendar=*:00/15
+RandomizedDelaySec=60
+Persistent=false
+
+[Install]
+WantedBy=timers.target

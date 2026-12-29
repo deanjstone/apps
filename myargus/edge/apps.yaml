@@ -1,0 +1,41 @@
+# The edge registry: every example.invalid hostname and api path, who may reach it and how it is
+# served (ADR-012, docs/decisions/adr-012-edge-layout.md). The engine in packages/edge reads it.
+#
+# A `live` entry mirrors what live Cloudflare already serves (migration phase 0, myargus).
+# A `planned` entry reserves a name and applies nothing; flip it to `live` only once its live
+# Cloudflare resources and target are known.
+#
+# status    live | alias | redirect | retired | planned
+#           retired is the only status that deletes. alias and redirect name a live `canonical`.
+# audience  owner (behind the *.zone Access app) | machine (service token) | public | app.
+#           public and app hosts also need an entry in exposed.yaml, with a written reason.
+# platform  pages (target: the Pages project) | worker (target: the Worker, a custom domain)
+#           | routes (the api host: Worker routes, one per api app below)
+#           | tunnel (adopt-only until its phase 4 cutover: DNS and Access only; optional target: the Worker that takes it over).
+#           A planned entry may leave platform and target out until they are decided.
+zone: example.invalid
+
+# Presets name identities only; no token values live in this repo.
+access:
+  owner: { identities: [owner] }
+  service: { identities: [service-token] }
+
+hosts:
+  - { host: example.invalid, platform: pages, target: myargus, audience: owner, status: live }
+  - { host: ops.example.invalid, platform: tunnel, target: ops-ui, audience: owner, status: live }
+  - { host: reader.example.invalid, audience: owner, status: planned }
+  - { host: mail.example.invalid, platform: worker, target: argus-email, audience: owner, status: live }
+  - { host: taskview.example.invalid, platform: tunnel, audience: owner, status: live }
+  - { host: budget.example.invalid, platform: pages, target: budget, audience: app, status: live }
+  - { host: stockade.example.invalid, platform: pages, target: stockade, audience: app, status: live }
+  - { host: api.example.invalid, platform: routes, audience: machine, status: live }
+
+api:
+  host: api.example.invalid
+  apps:
+    - { app: reader, path: /reader, worker: reader-api, status: live }
+    - { app: watchtower, path: /watchtower, worker: argus-watchtower-api, status: live }
+    - { app: jobs, path: /jobs, worker: jobs-api, status: live }
+    - { app: memory, path: /memory, status: planned }
+    - { app: email, path: /email, status: planned }
+    - { app: vault, path: /vault, status: planned }

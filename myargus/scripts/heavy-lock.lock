@@ -1,0 +1,5 @@
+# Vendored from example-owner/private-repo scripts/heavy-lock.sh. Never edit the script here: run
+# scripts/sync-heavy-lock.sh from private-repo against this repo, which rewrites it and this
+# lock. A test of this repo fails on a copy that differs from the sha256 below.
+source example-owner/private-repo c1ee5e18748a3289fb69adc757aec85b3aed363a
+942f3acfa04508e52b08c28a8a70039be155b7d3fdd59c16ecd0bfe91a7b2199  heavy-lock.sh

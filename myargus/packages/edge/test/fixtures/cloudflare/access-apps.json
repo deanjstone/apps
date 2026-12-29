@@ -1,0 +1,9 @@
+{"success":true,"errors":[],"messages":[],"result":[
+{"id":"a1","name":"myargus apex","type":"self_hosted","domain":"example.invalid","policies":[{"id":"pol1","name":"owner only","decision":"allow"}]},
+{"id":"a2","name":"myargus wildcard","type":"self_hosted","domain":"*.example.invalid","policies":[{"id":"pol1","name":"owner only","decision":"allow"}]},
+{"id":"a3","name":"api machines","type":"self_hosted","destinations":[{"type":"public","uri":"api.example.invalid"}],"policies":[{"id":"pol2","name":"service token","decision":"non_identity"}]},
+{"id":"a4","name":"reader mcp bypass","type":"self_hosted","domain":"api.example.invalid/reader/mcp","policies":[{"id":"pol3","name":"bypass","decision":"bypass"}]},
+{"id":"a5","name":"two hosts","type":"self_hosted","destinations":[{"type":"public","uri":"https://budget.example.invalid"},{"type":"public","uri":"stockade.example.invalid/"}],"policies":[{"id":"pol3","name":"bypass","decision":"bypass"}]},
+{"id":"a6","name":"mystery","type":"self_hosted","domain":"mystery.example.invalid","policies":[{"id":"pol9"}]},
+{"id":"a7","name":"warp login","type":"warp"}
+],"result_info":{"page":1,"per_page":25,"count":7,"total_count":7,"total_pages":1}}

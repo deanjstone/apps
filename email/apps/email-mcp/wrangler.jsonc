@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "argus-agent-email-mcp",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // First MCP server on the corrected mcp.example.com/<app> URL taxonomy (per
+  // the spec) — private-repo's memory host predates this and isn't
+  // itself being changed.
+  "routes": [
+    { "pattern": "mcp.example.com/email/*", "zone_name": "example.com" }
+  ],
+
+  "observability": {
+    "enabled": true
+  },
+
+  // Same backing store as apps/email-worker — shared database/bucket, two
+  // Workers. Worker script name, D1 database, and R2 bucket keep the
+  // argus-agent-email name (already live) — only the package dir and URL
+  // route were renamed to "email".
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "argus-agent-email",
+      // Placeholder: private, filled at deploy by scripts/fill-config.mjs (see the root .env.example).
+      "database_id": "${LEGACY_D1_DATABASE_ID}",
+      "migrations_dir": "../email-worker/migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MAIL_BUCKET",
+      "bucket_name": "argus-agent-email"
+    }
+  ]
+
+  // Secrets — set via `wrangler secret put` in Stage 4:
+  //   wrangler secret put MCP_AUTH_TOKEN
+  //   wrangler secret put CF_EMAIL_SEND_API_TOKEN
+  //   wrangler secret put CF_EMAIL_ACCOUNT_ID
+  //   wrangler secret put SHARED_INBOX_ADDRESS
+}

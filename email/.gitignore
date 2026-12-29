@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.sqlite
+*.sqlite-*
+.wrangler/
+.dev.vars
+apps/email-worker/messages/
+apps/*/worker-configuration.d.ts
+wrangler.pinned.jsonc

@@ -1,0 +1,4 @@
+# Vendored from the shared heavy-lock script. Never edit the script here: take the
+# shared copy and regenerate this lock. A test of this repo fails on a copy that differs
+# from the sha256 below.
+ca71487d2295b123d504a139387a0f06ec5c30e9cd777a1d2163ff2140c1da35  heavy-lock.sh

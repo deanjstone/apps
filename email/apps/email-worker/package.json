@@ -1,0 +1,28 @@
+{
+  "name": "@argus/email-worker",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Cloudflare Worker — inbound email ingest (Email Routing) and outbound send glue (Email Sending API) for the Argus shared inbox",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/worker.ts",
+  "scripts": {
+    "pretypecheck": "wrangler types",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "postal-mime": "^2.4.4"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10",
+    "wrangler": "^4.105.0"
+  }
+}

@@ -1,0 +1,502 @@
+[
+  {
+    "kind": "bucket",
+    "name": "attachments",
+    "def": "public=false | limit=10485760 | {image/jpeg,image/png,image/webp,image/gif}"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.03.entity_type",
+    "def": "stockade.entity_type NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.04.entity_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.05.storage_path",
+    "def": "text NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.06.is_primary",
+    "def": "boolean NOT NULL DEFAULT false"
+  },
+  {
+    "kind": "column",
+    "name": "attachments.07.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "categories.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "categories.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "categories.03.name",
+    "def": "text NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "categories.04.type",
+    "def": "stockade.category_type NOT NULL DEFAULT 'both'::stockade.category_type"
+  },
+  {
+    "kind": "column",
+    "name": "categories.05.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "items.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "items.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "items.03.name",
+    "def": "text NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "items.04.category_id",
+    "def": "uuid"
+  },
+  {
+    "kind": "column",
+    "name": "items.05.location_id",
+    "def": "uuid"
+  },
+  {
+    "kind": "column",
+    "name": "items.06.serial_number",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "items.07.purchase_date",
+    "def": "date"
+  },
+  {
+    "kind": "column",
+    "name": "items.08.purchase_price",
+    "def": "numeric(10,2)"
+  },
+  {
+    "kind": "column",
+    "name": "items.09.warranty_date",
+    "def": "date"
+  },
+  {
+    "kind": "column",
+    "name": "items.10.notes",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "items.11.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "items.12.updated_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "locations.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "locations.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "locations.03.name",
+    "def": "text NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "locations.04.parent_id",
+    "def": "uuid"
+  },
+  {
+    "kind": "column",
+    "name": "locations.05.icon",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "locations.06.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "products.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "products.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "products.03.name",
+    "def": "text NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "products.04.category_id",
+    "def": "uuid"
+  },
+  {
+    "kind": "column",
+    "name": "products.05.location_id",
+    "def": "uuid"
+  },
+  {
+    "kind": "column",
+    "name": "products.06.barcode",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "products.07.quantity",
+    "def": "numeric(10,2) NOT NULL DEFAULT 0"
+  },
+  {
+    "kind": "column",
+    "name": "products.08.unit",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "products.09.min_quantity",
+    "def": "numeric(10,2)"
+  },
+  {
+    "kind": "column",
+    "name": "products.10.expiry_date",
+    "def": "date"
+  },
+  {
+    "kind": "column",
+    "name": "products.11.notes",
+    "def": "text"
+  },
+  {
+    "kind": "column",
+    "name": "products.12.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "products.13.updated_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.01.id",
+    "def": "uuid NOT NULL DEFAULT gen_random_uuid()"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.02.user_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.03.product_id",
+    "def": "uuid NOT NULL"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.04.quantity_needed",
+    "def": "numeric(10,2) NOT NULL DEFAULT 1"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.05.completed_at",
+    "def": "timestamp with time zone"
+  },
+  {
+    "kind": "column",
+    "name": "shopping_list.06.created_at",
+    "def": "timestamp with time zone NOT NULL DEFAULT now()"
+  },
+  {
+    "kind": "constraint",
+    "name": "attachments.attachments_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "attachments.attachments_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "categories.categories_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "categories.categories_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "items.items_category_id_fkey",
+    "def": "FOREIGN KEY (category_id) REFERENCES stockade.categories(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "name": "items.items_location_id_fkey",
+    "def": "FOREIGN KEY (location_id) REFERENCES stockade.locations(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "name": "items.items_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "items.items_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "locations.locations_parent_id_fkey",
+    "def": "FOREIGN KEY (parent_id) REFERENCES stockade.locations(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "name": "locations.locations_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "locations.locations_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "products.products_category_id_fkey",
+    "def": "FOREIGN KEY (category_id) REFERENCES stockade.categories(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "name": "products.products_location_id_fkey",
+    "def": "FOREIGN KEY (location_id) REFERENCES stockade.locations(id) ON DELETE SET NULL"
+  },
+  {
+    "kind": "constraint",
+    "name": "products.products_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "products.products_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "shopping_list.shopping_list_pkey",
+    "def": "PRIMARY KEY (id)"
+  },
+  {
+    "kind": "constraint",
+    "name": "shopping_list.shopping_list_product_id_fkey",
+    "def": "FOREIGN KEY (product_id) REFERENCES stockade.products(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "constraint",
+    "name": "shopping_list.shopping_list_user_id_fkey",
+    "def": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+  },
+  {
+    "kind": "default_acl",
+    "name": "postgres:S",
+    "def": "anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres"
+  },
+  {
+    "kind": "default_acl",
+    "name": "postgres:r",
+    "def": "anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "enum",
+    "name": "category_type",
+    "def": "item,product,both"
+  },
+  {
+    "kind": "enum",
+    "name": "entity_type",
+    "def": "item,product"
+  },
+  {
+    "kind": "function",
+    "name": "set_updated_at",
+    "def": "owner=postgres | CREATE OR REPLACE FUNCTION stockade.set_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\nBEGIN\n  NEW.updated_at = now();\n  RETURN NEW;\nEND;\n$function$\n"
+  },
+  {
+    "kind": "index",
+    "name": "attachments.attachments_pkey",
+    "def": "CREATE UNIQUE INDEX attachments_pkey ON stockade.attachments USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "name": "categories.categories_pkey",
+    "def": "CREATE UNIQUE INDEX categories_pkey ON stockade.categories USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "name": "items.items_pkey",
+    "def": "CREATE UNIQUE INDEX items_pkey ON stockade.items USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "name": "locations.locations_pkey",
+    "def": "CREATE UNIQUE INDEX locations_pkey ON stockade.locations USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "name": "products.products_pkey",
+    "def": "CREATE UNIQUE INDEX products_pkey ON stockade.products USING btree (id)"
+  },
+  {
+    "kind": "index",
+    "name": "shopping_list.shopping_list_pkey",
+    "def": "CREATE UNIQUE INDEX shopping_list_pkey ON stockade.shopping_list USING btree (id)"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.attachments.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.categories.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.items.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.locations.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.products.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "stockade.shopping_list.owner only",
+    "def": "PERMISSIVE | {public} | ALL | USING (user_id = auth.uid())"
+  },
+  {
+    "kind": "policy",
+    "name": "storage.objects.owner delete",
+    "def": "PERMISSIVE | {authenticated} | DELETE | USING ((bucket_id = 'attachments'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))"
+  },
+  {
+    "kind": "policy",
+    "name": "storage.objects.owner read",
+    "def": "PERMISSIVE | {authenticated} | SELECT | USING ((bucket_id = 'attachments'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))"
+  },
+  {
+    "kind": "policy",
+    "name": "storage.objects.owner upload",
+    "def": "PERMISSIVE | {authenticated} | INSERT | CHECK ((bucket_id = 'attachments'::text) AND ((auth.uid())::text = (storage.foldername(name))[1]))"
+  },
+  {
+    "kind": "publication",
+    "name": "supabase_realtime.items",
+    "def": "{id,user_id,name,category_id,location_id,serial_number,purchase_date,purchase_price,warranty_date,notes,created_at,updated_at}"
+  },
+  {
+    "kind": "publication",
+    "name": "supabase_realtime.products",
+    "def": "{id,user_id,name,category_id,location_id,barcode,quantity,unit,min_quantity,expiry_date,notes,created_at,updated_at}"
+  },
+  {
+    "kind": "publication",
+    "name": "supabase_realtime.shopping_list",
+    "def": "{id,user_id,product_id,quantity_needed,completed_at,created_at}"
+  },
+  {
+    "kind": "schema",
+    "name": "stockade",
+    "def": "owner=postgres | anon=U/postgres,authenticated=U/postgres,postgres=UC/postgres,service_role=U/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "attachments",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "categories",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "items",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "locations",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "products",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "table",
+    "name": "shopping_list",
+    "def": "owner=postgres | rls=true | force=false | anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,postgres=arwdDxtm/postgres,service_role=arwdDxtm/postgres"
+  },
+  {
+    "kind": "trigger",
+    "name": "items.items_updated_at",
+    "def": "CREATE TRIGGER items_updated_at BEFORE UPDATE ON stockade.items FOR EACH ROW EXECUTE FUNCTION stockade.set_updated_at()"
+  },
+  {
+    "kind": "trigger",
+    "name": "products.products_updated_at",
+    "def": "CREATE TRIGGER products_updated_at BEFORE UPDATE ON stockade.products FOR EACH ROW EXECUTE FUNCTION stockade.set_updated_at()"
+  }
+]

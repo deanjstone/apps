@@ -1,0 +1,20 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/edge/**",
+        "$TURBO_ROOT$/scripts/edge-sse-check.*",
+        "$TURBO_ROOT$/docs/new-app-recipe.md",
+        "$TURBO_ROOT$/wrangler.*",
+        "$TURBO_ROOT$/apps/*/wrangler.*",
+        "$TURBO_ROOT$/packages/*/wrangler.*",
+        "$TURBO_ROOT$/workers/*/wrangler.*"
+      ]
+    }
+  }
+}

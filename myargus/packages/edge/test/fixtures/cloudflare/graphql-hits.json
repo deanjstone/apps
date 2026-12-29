@@ -1,0 +1,6 @@
+{"data":{"viewer":{"zones":[{"httpRequestsAdaptiveGroups":[
+{"dimensions":{"clientRequestHTTPHost":"reader.example.invalid","datetimeHour":"2026-11-20T23:00:00Z"}},
+{"dimensions":{"clientRequestHTTPHost":"old-reader.example.invalid","datetimeHour":"2026-11-17T08:00:00Z"}},
+{"dimensions":{"clientRequestHTTPHost":"reader.example.invalid","datetimeHour":"2026-11-19T10:00:00Z"}},
+{"dimensions":{"clientRequestHTTPHost":"old-reader.example.invalid","datetimeHour":"2026-11-12T08:00:00Z"}}
+]}]}},"errors":null}

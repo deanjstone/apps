@@ -1,0 +1,4 @@
+{"success":true,"errors":[],"messages":[],"result":[
+{"id":"d1","name":"example.invalid","type":"CNAME","content":"project.pages.dev","proxied":true,"ttl":1},
+{"id":"d2","name":"reader.example.invalid","type":"CNAME","content":"reader.pages.dev","proxied":true,"ttl":1}
+],"result_info":{"page":1,"per_page":2,"count":2,"total_count":4,"total_pages":2}}

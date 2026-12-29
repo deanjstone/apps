@@ -1,0 +1,20 @@
+{
+  "name": "@myargus/edge-proxy",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260627.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "typescript": "^5.8.3",
+    "vitest": "^4.1.12"
+  }
+}

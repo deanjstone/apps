@@ -1,0 +1,26 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/edge/modules.yaml"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_EXTENDS$",
+        "$TURBO_ROOT$/packages/*/src/**",
+        "$TURBO_ROOT$/apps/*/src/lib/apps.ts",
+        "$TURBO_ROOT$/deploy.sh",
+        "$TURBO_ROOT$/.github/workflows/ci.yml",
+        "$TURBO_ROOT$/apps/*/src/App.tsx",
+        "$TURBO_ROOT$/edge/modules.yaml",
+        "$TURBO_ROOT$/package.json"
+      ]
+    }
+  }
+}

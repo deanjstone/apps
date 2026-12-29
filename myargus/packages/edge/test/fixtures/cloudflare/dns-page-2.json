@@ -1,0 +1,4 @@
+{"success":true,"errors":[],"messages":[],"result":[
+{"id":"d3","name":"api.example.invalid","type":"AAAA","content":"100::","proxied":true,"ttl":1},
+{"id":"d4","name":"mail.example.invalid","type":"MX","content":"route1.mx.cloudflare.net","proxied":false,"ttl":300,"priority":10}
+],"result_info":{"page":2,"per_page":2,"count":2,"total_count":4,"total_pages":2}}

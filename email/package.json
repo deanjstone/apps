@@ -1,0 +1,23 @@
+{
+  "name": "email",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Argus shared inbox: the email app (apps/email), the legacy email-worker and email-mcp, split from a private monorepo",
+  "packageManager": "pnpm@12.27.0",
+  "scripts": {
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm -r --if-present --workspace-concurrency=1 run test",
+    "test:repo": "vitest run --passWithNoTests",
+    "lint": "oxlint --type-aware .",
+    "check": "bash scripts/check.sh"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.96.0",
+    "@semantic-release/github": "^11.0.1",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "semantic-release": "^24.2.3",
+    "vitest": "^4.1.10"
+  }
+}

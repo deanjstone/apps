@@ -1,0 +1,51 @@
+/*
+ * Aspekta (UI) and Azeret Mono (code): the font option in Settings. The files in public/fonts/ds
+ * are the unmodified originals from the design system's font item (SIL Open Font License 1.1),
+ * licence notices alongside. Without <html data-font="aspekta"> nothing here changes the page.
+ */
+
+@font-face {
+  font-family: "Aspekta Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/ds/AspektaVF.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ds/AzeretMono-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ds/AzeretMono-Medium.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/ds/AzeretMono-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Azeret Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/ds/AzeretMono-Bold.woff2") format("woff2");
+}
+
+/* The doubled attribute outranks the :root stack in tokens.css. */
+[data-font="aspekta"][data-font="aspekta"] {
+  --font-sans-stack: "Aspekta Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}

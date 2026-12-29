@@ -1,0 +1,12 @@
+{"jobs":[
+ {"name":"Other","created_at":"2026-11-17T11:22:44Z","started_at":"2026-11-17T11:22:45Z","steps":[]},
+ {"name":"Build","created_at":"2026-11-17T11:22:44Z","started_at":"2026-11-17T11:22:51Z","steps":[
+  {"name":"Set up job","status":"completed","conclusion":"success","started_at":"2026-11-17T11:22:52Z","completed_at":"2026-11-17T11:22:55Z"},
+  {"name":"Install dependencies","status":"completed","conclusion":"success","started_at":"2026-11-17T11:23:06Z","completed_at":"2026-11-17T11:23:09Z"},
+  {"name":"Select workspaces","status":"completed","conclusion":"success","started_at":"2026-11-17T11:23:09Z","completed_at":"2026-11-17T11:23:10Z"},
+  {"name":"Test scripts (bats)","status":"completed","conclusion":"skipped","started_at":"2026-11-17T11:23:10Z","completed_at":"2026-11-17T11:23:10Z"},
+  {"name":"Lint","status":"completed","conclusion":"success","started_at":"2026-11-17T11:23:27Z","completed_at":"2026-11-17T11:23:30Z"},
+  {"name":"Test (with coverage)","status":"completed","conclusion":"success","started_at":"2026-11-17T11:23:33Z","completed_at":"2026-11-17T11:25:03Z"},
+  {"name":"Budget report","status":"in_progress","conclusion":null,"started_at":"2026-11-17T11:25:03Z","completed_at":null}
+ ]}
+]}

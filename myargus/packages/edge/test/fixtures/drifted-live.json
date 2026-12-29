@@ -1,0 +1,81 @@
+{
+  "capturedAt": "2026-11-21T00:00:00Z",
+  "deployed": {
+    "pages": [
+      "myargus",
+      "reader"
+    ],
+    "workers": [
+      "reader-api"
+    ]
+  },
+  "dns": [
+    {
+      "name": "example.invalid",
+      "type": "CNAME",
+      "proxied": true
+    },
+    {
+      "name": "reader.example.invalid",
+      "type": "CNAME",
+      "proxied": false
+    },
+    {
+      "name": "api.example.invalid",
+      "type": "AAAA",
+      "proxied": true
+    },
+    {
+      "name": "board.example.invalid",
+      "type": "CNAME",
+      "proxied": true
+    }
+  ],
+  "pagesDomains": [
+    {
+      "hostname": "example.invalid",
+      "project": "myargus"
+    },
+    {
+      "hostname": "reader.example.invalid",
+      "project": "reader"
+    }
+  ],
+  "workerDomains": [],
+  "workerRoutes": [
+    {
+      "pattern": "api.example.invalid/reader/*",
+      "worker": "reader-api-old"
+    },
+    {
+      "pattern": "api.example.invalid/legacy/*",
+      "worker": "legacy"
+    }
+  ],
+  "access": [
+    {
+      "domain": "example.invalid",
+      "preset": "owner"
+    },
+    {
+      "domain": "*.example.invalid",
+      "preset": "owner"
+    },
+    {
+      "domain": "api.example.invalid",
+      "preset": "service"
+    },
+    {
+      "domain": "api.example.invalid/reader/mcp",
+      "preset": "bypass"
+    },
+    {
+      "domain": "ops.example.invalid",
+      "preset": "owner"
+    }
+  ],
+  "analytics": {
+    "windowDays": 30,
+    "hosts": {}
+  }
+}

@@ -1,0 +1,7 @@
+# Routes that predate the registry and are still in an app's wrangler config (ADR-012, decision 6).
+# One per line: <config path> <route pattern>. A line excuses only "the registry owns this route, so
+# the config must not carry it"; the route must still match an entry in edge/apps.yaml. The migration
+# that moves the app (phase 3, machine endpoints) removes the route from the config and its line
+# here in the same commit. A line whose route is gone fails the check, so the list only shrinks.
+workers/jobs-api/wrangler.toml api.example.invalid/jobs/*
+workers/reader-api/wrangler.toml api.example.invalid/reader/*

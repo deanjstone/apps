@@ -1,0 +1,9 @@
+# In-app routes inside a PWA host (id, path, label). Link-only: a module creates no Cloudflare
+# resource and apply ignores this file. Hosts are the three PWAs of ADR-012, decision 3.
+modules:
+  - { host: example.invalid, id: briefings, path: /briefings, label: Briefings }
+  - { host: example.invalid, id: knowledge, path: /knowledge, label: Knowledge }
+  - { host: example.invalid, id: jobs, path: /jobs, label: Jobs }
+  - { host: ops.example.invalid, id: hub, path: /hub, label: Hub }
+  - { host: ops.example.invalid, id: watchtower, path: /watchtower, label: Watchtower }
+  - { host: ops.example.invalid, id: capture, path: /capture, label: Capture }

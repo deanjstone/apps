@@ -1,0 +1,100 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Resource names identify this deployment; every instance chooses its own.
+  "name": "argus-email",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Serve only on mail.example.com (ADR-012). Access is a self-hosted
+  // application on that hostname ("email", owner only) plus a Bypass
+  // application ("email-bypass") for /mcp and /.well-known, so workers.dev and
+  // preview hostnames stay off rather than needing their own Access apps.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "mail.example.com", "custom_domain": true }],
+  "keep_vars": true,
+  "vars": {
+    // The three values below are private, so they are placeholders: scripts/deploy.mjs fills
+    // them from the environment at deploy time (rendered from Secrets Manager, see the root
+    // .env.example) and refuses to deploy while one has no value.
+    // Every inbound message is forwarded here after it is stored. It must be a
+    // verified destination address in Email Routing, which silently refuses to
+    // deliver to an unverified one. Remove it to turn forwarding off.
+    "FORWARD_ADDRESS": "${FORWARD_ADDRESS}",
+    // The "email" Access application. Not secrets; missing or wrong values
+    // deny all API access.
+    "WEB_ACCESS_TEAM_DOMAIN": "${WEB_ACCESS_TEAM_DOMAIN}",
+    "WEB_ACCESS_AUD": "${WEB_ACCESS_AUD}"
+  },
+  "assets": {
+    "not_found_handling": "single-page-application",
+    // /mcp (including /mcp/oauth/*) and /.well-known/* serve MCP and OAuth;
+    // /authorize is owner consent.
+    "run_worker_first": [
+      "/api/*",
+      "/mcp",
+      "/mcp/*",
+      "/.well-known/*",
+      "/authorize",
+      "/cdn-cgi/handler/email"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      // Resolve by name in the deploying Cloudflare account; no account-specific ID.
+      // Manual setup must create the database before migrations (docs/deployment.md).
+      "database_name": "argus-email",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      // MCP OAuth clients, grants, and tokens. No ID: Wrangler creates the
+      // namespace on first deploy and reuses it afterwards.
+      "binding": "OAUTH_KV"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  },
+  "send_email": [
+    {
+      // Sender domains must be onboarded to Email Service (dashboard > Email Service).
+      "name": "EMAIL"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "RAW",
+      // Create with: wrangler r2 bucket create argus-email-raw
+      "bucket_name": "argus-email-raw"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "DRAFT_QUEUE",
+        "queue": "argus-email-drafts"
+      },
+      {
+        // Declare the DLQ as a binding so template deployments provision it too.
+        // The consumer below routes exhausted retries here; app code does not send to it.
+        "binding": "DRAFT_DLQ",
+        "queue": "argus-email-drafts-dlq"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "argus-email-drafts",
+        "max_batch_size": 5,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "dead_letter_queue": "argus-email-drafts-dlq"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

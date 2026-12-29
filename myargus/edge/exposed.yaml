@@ -1,0 +1,18 @@
+# The only place a public host, an app-managed-auth host or an Access bypass may be declared, so
+# one grep shows everything that is not owner-only. Every entry carries a written reason.
+#
+# exposed   public | app hosts. An `app` host needs `signup: invite` (open registration cannot
+#           be declared). The host also appears in apps.yaml with the same audience.
+# bypasses  legal only under the api host, and only as /<app>/webhook/* or /<app>/mcp. Each
+#           names how the app's code verifies the caller: verify: hmac | bearer.
+exposed:
+  - host: budget.example.invalid
+    audience: app
+    signup: invite
+    reason: Invited people sign in with app-managed Supabase accounts; the auth replacement is undecided.
+  - host: stockade.example.invalid
+    audience: app
+    signup: invite
+    reason: Invited household members sign in with app-managed Supabase accounts; the auth replacement is undecided.
+
+bypasses: []

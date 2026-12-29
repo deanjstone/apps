@@ -1,0 +1,30 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": ["tsconfig.base.json"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/scripts/tsc-build.sh"],
+      "outputs": ["dist/**", ".wrangler/**"],
+      "env": ["VITE_*"],
+      "passThroughEnv": ["TSC_BUILDINFO_DIR"]
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$"],
+      "outputs": []
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "//#lint": {
+      "inputs": ["$TURBO_DEFAULT$", "apps/**", "packages/**", "oxlint.config.ts", "pnpm-lock.yaml"],
+      "outputs": []
+    }
+  }
+}

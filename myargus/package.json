@@ -1,0 +1,28 @@
+{
+  "name": "myargus",
+  "version": "1.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.13.0",
+  "scripts": {
+    "dev": "pnpm --filter @myargus/shell dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "coverage": "turbo run test -- --coverage",
+    "lint": "oxlint --type-aware .",
+    "check": "bash scripts/check.sh",
+    "prepare": "git config core.hooksPath scripts/hooks || true"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.94.0",
+    "@playwright/test": "^1.61.1",
+    "@semantic-release/github": "^11.0.1",
+    "oxlint": "1.94.0",
+    "oxlint-tsgolint": "7.0.2004",
+    "semantic-release": "^24.2.3",
+    "semantic-release-monorepo": "^8.0.2",
+    "turbo": "latest",
+    "wrangler": "^4.100.0"
+  }
+}

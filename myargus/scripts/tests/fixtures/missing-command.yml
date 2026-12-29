@@ -1,0 +1,14 @@
+name: Fixture
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fine
+        run: echo fine
+
+      - name: Missing in a block
+        run: |
+          echo before
+          definitely-not-a-real-command-324
+          echo after-should-not-print

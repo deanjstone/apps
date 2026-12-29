@@ -1,0 +1,5 @@
+{"success":true,"errors":[],"messages":[],"result":[
+{"id":"r1","pattern":"api.example.invalid/reader/*","script":"reader-api"},
+{"id":"r2","pattern":"api.example.invalid/jobs/*","script":"jobs-api"},
+{"id":"r3","pattern":"legacy.example.invalid/*"}
+]}

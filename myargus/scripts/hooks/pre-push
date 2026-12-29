@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# The fast check git runs before every push: lint the files the push changes
+# and typecheck the workspaces it affects. Seconds, not the minutes of `pnpm check`; it is
+# the cheap half of that check, never a replacement. It runs no test and no build, so the
+# full check before a push to main, and main's CI after it, still decide.
+#
+# Installed by `pnpm install` (the root `prepare` script sets core.hooksPath to scripts/hooks),
+# so an agent's fresh worktree has it without being told. `git push --no-verify` skips it.
+#
+# What it compares: the commit being pushed against its merge base with origin/main
+# (PRE_PUSH_BASE to change the ref). With no such ref it checks everything.
+#   lint       oxlint --type-aware on the changed source files that still exist; on the whole
+#              repo when the lint setup itself changed (oxlint.config.ts, tools/oxlint/,
+#              a package.json, the lockfile, a tsconfig).
+#   typecheck  turbo run typecheck --affected: the changed workspaces and their dependents.
+#              Turbo's local cache answers a workspace whose inputs did not change.
+# A push that changes neither (docs, a workflow) runs nothing.
+#
+# The last line is `pre-push: pass in <N>s` or `pre-push: FAIL at <step>`.
+set -uo pipefail
+
+builtin cd "$(git rev-parse --show-toplevel)" || exit 2
+
+base="${PRE_PUSH_BASE:-origin/main}"
+zero=0000000000000000000000000000000000000000
+push_sha=""
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  [[ -z "$local_sha" || "$local_sha" == "$zero" ]] && continue
+  push_sha="$local_sha"
+done
+# Only branch deletions, or nothing on stdin: nothing to check.
+[[ -n "$push_sha" ]] || exit 0
+
+start=$(date +%s)
+everything=0
+changed=""
+if merge_base=$(git merge-base "$base" "$push_sha" 2> /dev/null); then
+  changed=$(git diff --name-only --no-renames "$merge_base" "$push_sha")
+else
+  echo "pre-push: no $base to compare with, checking everything" >&2
+  everything=1
+fi
+
+if grep -qE '(^|/)(oxlint\.config\.ts|package\.json|pnpm-lock\.yaml|tsconfig[^/]*\.json)$|^tools/oxlint/' <<< "$changed"; then
+  everything=1
+fi
+
+fail() {
+  echo "pre-push: FAIL at $1 (fix it, or run \`pnpm check\` for the full picture)" >&2
+  exit 1
+}
+
+if [[ "$everything" == 1 ]]; then
+  echo "pre-push: lint (whole repo)" >&2
+  pnpm exec oxlint --type-aware . || fail lint
+  echo "pre-push: typecheck (every workspace)" >&2
+  pnpm exec turbo run typecheck --concurrency=1 --output-logs=errors-only || fail typecheck
+else
+  sources=()
+  while IFS= read -r file; do
+    [[ "$file" =~ \.(ts|tsx|mts|cts|js|jsx|mjs|cjs)$ && -f "$file" ]] && sources+=("$file")
+  done <<< "$changed"
+  if [[ ${#sources[@]} -gt 0 ]]; then
+    echo "pre-push: lint (${#sources[@]} changed files)" >&2
+    # Every changed file may be one oxlint ignores (a vendored links.ts); that is not a failure.
+    pnpm exec oxlint --type-aware --no-error-on-unmatched-pattern "${sources[@]}" || fail lint
+  fi
+  if grep -qE '^(apps|packages|workers)/' <<< "$changed"; then
+    echo "pre-push: typecheck (affected workspaces)" >&2
+    TURBO_SCM_BASE="$merge_base" TURBO_SCM_HEAD="$push_sha" \
+      pnpm exec turbo run typecheck --affected --concurrency=1 --output-logs=errors-only || fail typecheck
+  fi
+fi
+
+echo "pre-push: pass in $(( $(date +%s) - start ))s" >&2

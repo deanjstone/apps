@@ -1,0 +1,80 @@
+@argus/email
+============
+
+This package is a vendored, modified snapshot of:
+
+    cf-mailroom — https://github.com/wong2/cf-mailroom
+    Licensed under the Apache License, Version 2.0 (see LICENSE)
+    Snapshot taken from commit 56f5221507a75839d6c49a941051f3e868885648
+
+The Apache-2.0 licence text is retained in LICENSE, unchanged. Upstream ships
+no NOTICE file of its own.
+
+Statement of changes (Apache-2.0 §4(b))
+---------------------------------------
+
+Removed:
+  - package-lock.json (replaced by pnpm-lock.yaml; see Changed).
+  - docs/screenshot.png, referenced only by the replaced README.
+  - docs/deployment.md: the "Pull upstream changes" and "Upgrading from the
+    separate MCP Worker" sections, which describe a fork of upstream.
+  - .gitignore: the wrangler.mcp.jsonc entry for that former MCP Worker.
+
+Added:
+  - NOTICE (this file).
+  - pnpm-workspace.yaml and pnpm-lock.yaml: a nested pnpm workspace.
+  - vitest.config.ts.
+  - Forwarding of every stored inbound message to the FORWARD_ADDRESS var
+    (src/worker/email/receive.ts, src/worker/env.d.ts, the wrangler.jsonc
+    vars block), with failures logged rather than thrown, and its suite
+    test/receive-forward.test.mjs. Ported from Argus's earlier email-worker.
+  - Service-token MCP auth for headless agents: src/mcp/service-token.ts,
+    scripts/service-token.mjs and test/mcp-service-token.test.mjs. /mcp
+    accepts `aest_` bearer tokens whose SHA-256 hashes are listed in the
+    MCP_SERVICE_TOKENS secret, alongside the upstream OAuth tokens.
+  - public/manifest.webmanifest, linked from index.html with
+    crossorigin="use-credentials", and test/pwa-manifest.test.mjs, so iOS
+    can install the app and receive Web Push behind Cloudflare Access.
+  - public/icons/ and scripts/render-icons.sh: opaque Home Screen icons
+    (light glyph on #171717) rendered from public/brand/argus-email.png.
+
+Changed:
+  - Package manager npm -> pnpm. package.json: renamed to @argus/email,
+    version 0.0.0, description, engines.node ">=22", `check` script renamed
+    `typecheck`, `test` runs vitest, `deploy` runs through pnpm, the local
+    email:test scripts address agents@example.com, vitest added.
+  - @cloudflare/vite-plugin pinned to 1.53.0 (upstream's locked version) in
+    place of ^1.0.0, whose newer releases require a wrangler newer than
+    upstream's exact pin.
+  - tests/ moved to test/. The node:test suites run under vitest: the runner
+    import is swapped, two t.mock.method(globalThis, "fetch") calls become
+    vi.spyOn, and t.after becomes t.onTestFinished. Assertions are unchanged.
+  - Renamed to Argus Email: the Worker, D1 database, R2 bucket and queues in
+    wrangler.jsonc and wrangler.dev.jsonc (mailroom* -> argus-email*); the
+    product name in the UI, page title, OAuth consent page, WWW-Authenticate
+    realm and MCP server metadata; createMailroomServer -> createEmailServer;
+    the X-Mailroom-Attempt header -> X-Argus-Email-Attempt; mailroom-* CSS
+    class hooks -> argus-email-*; the synthetic Message-ID domain
+    mailroom.invalid -> argus-email.invalid; the default WEB_APP_URL; the
+    brand image file name; fixture names and origins in test/ and scripts/.
+  - README.md rewritten for the Argus package, keeping upstream's
+    how-it-works, MCP, security and local development sections. AGENTS.md
+    replaced with Argus provenance and verification notes. CONTEXT.md,
+    docs/deployment.md, .dev.vars.example and scripts/seed.sql: product
+    name, resource names and npm -> pnpm commands updated.
+  - src/components/ui replaced with deanjstone/frontend registry
+    components (v2.5.0, Base UI) in place of upstream's Radix-based shadcn
+    copies; scroll-area, separator and skeleton dropped as unused; radix-ui and
+    @fontsource-variable/geist removed. src/web/index.css takes the
+    registry theme. Web components ported to the new primitive APIs, and
+    hand-rolled buttons, inputs, select and textarea swapped for registry
+    primitives. test/registry-only.test.mjs added.
+  - src/mcp/index.ts routes `aest_` bearer tokens on /mcp to the service-token
+    handler before the OAuth provider, and its bearer-error helper moved to
+    src/mcp/oauth-error.ts so both paths share it. README documents service
+    tokens.
+  - src/web/api.ts fetches /api with redirect: "manual" and flags an opaque
+    redirect from Cloudflare Access as an expired session. The detection and
+    its store live in src/shared/access-session.ts; src/web/components/
+    SessionExpiredBanner.tsx shows the app-wide "reload to sign in again"
+    notice. test/access-session.test.mjs added.

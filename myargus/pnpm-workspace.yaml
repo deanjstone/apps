@@ -1,0 +1,66 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'workers/*'
+
+overrides:
+  source-map: '^0.7.4'
+  # GHSA-8r5x-fm3f-whwj (critical): handlebars <= 4.7.9 is vulnerable. Reached via
+  # conventional-changelog-writer.
+  handlebars: '^4.7.10'
+  # GHSA-27p8-2357-5qqv (high): @xmldom/xmldom <= 0.9.11 DocType name injection bypasses
+  # requireWellFormed. Reached via defuddle -> mathml-to-latex (optional).
+  '@xmldom/xmldom': '^0.9.12'
+  # GHSA-2883-xcg3-v3hh (high): js-yaml >= 4.0.0 < 4.3.2 does not limit CPU use for empty
+  # merge sources. Reached directly and via cosmiconfig (lockfile held 4.3.1).
+  js-yaml: '^4.3.2'
+  # Batch for the type:security sweep. Each pin is the first
+  # patched version of its advisory range; the lockfile is regenerated once for all of them.
+  undici: '^7.30.1'
+  fast-uri: '^3.1.9'
+  adm-zip: '^0.6.1'
+  sharp: '^0.35.5'
+  baseline-browser-mapping: '^2.11.0'
+  browserslist: '^4.28.7'
+  source-map-js: '^1.2.2'
+  serialize-javascript: '^7.1.3'
+  # GHSA-qxr8-q827-836c (medium): glob ignore patterns lack the braceExpandMax limit. The only
+  # patched line is 14.x (advisory range >= 13.0.5 <= 14.0.5). Reached via workbox-build.
+  'glob@11': '^14.0.6'
+  'minimatch@10': '^11.0.1'
+  'brace-expansion@1': '^1.1.21'
+  'brace-expansion@2': '^2.1.7'
+  'brace-expansion@5': '^5.0.12'
+  # Dependabot alert 97: postcss-selector-parser < 6.1.5 is vulnerable to
+  # quadratic flat-selector parsing. The lock resolved 6.0.10 through a transitive dependent.
+  # Same major, so this only moves the patch line.
+  postcss-selector-parser: '^6.1.5'
+  # GHSA-ghv9-86vm-4v8m (critical): cross-spawn < 7.1.0 allows command injection on Windows when
+  # spawning batch files. Reached via execa 5/8/9 (lockfile held 7.0.6).
+  cross-spawn: '^7.1.0'
+  # GHSA-37g9-w4hg-h9qr (high): ws allows unbounded automatic pong responses, a memory exhaustion
+  # DoS. Reached via miniflare (lockfile held 8.21.0).
+  ws: '^8.23.0'
+  # GHSA-6jpm-p5cq-9q44: terser >= 5.0.0 < 5.51.3 leaks input sourcemap sourcesContent.
+  # Reached via the terser 5.48.0 lock entry.
+  terser: '^5.51.3'
+  # GHSA-42h4-gpjh-8xhf (high) and GHSA-67qx-9g9r-35qr (high): domutils <= 4.0.2 has excessive CPU
+  # in removeSubsets() and multiplies media in getFeed(). Reached via linkedom -> htmlparser2 10.1.0
+  # and css-select 5.2.2, which pin domutils 3.2.2. No htmlparser2 10.x moves to domutils 4 yet, so
+  # the override forces the first patched line.
+  domutils: '^4.1.0'
+  # GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff (css-what): nested selector
+  # stack overflow, raw delimiter passthrough and AST serialisation recursion. First patched 8.1.0,
+  # the only line that clears all three. Reached via css-select 5.2.2 (lockfile held 6.2.2).
+  css-what: '^8.1.0'
+  # GHSA-85hq-9rm8-3w8q, GHSA-vr58-973w-rrxh (protobufjs): malformed input decoding and unbounded
+  # recursion in Any.fromObject. First patched 8.8.0. Reached via protobufjs 7.6.5 (lockfile).
+  #
+  protobufjs: '^8.8.0'
+
+allowBuilds:
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+  sharp: true
+  workerd: true

@@ -1,0 +1,17 @@
+{
+  "run_seconds": 120,
+  "jobs": {
+    "Build": {
+      "wait_seconds": 10,
+      "setup_seconds": 30,
+      "setup_ends_at": "Select workspaces",
+      "phases": {
+        "scripts": 20,
+        "lint": 5,
+        "typecheck": 5,
+        "build": 25,
+        "test": 45
+      }
+    }
+  }
+}

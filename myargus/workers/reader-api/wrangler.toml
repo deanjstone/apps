@@ -1,0 +1,21 @@
+name = "reader-api"
+main = "src/index.ts"
+compatibility_date = "2026-03-24"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+ENVIRONMENT = "production"
+SUPABASE_URL = "https://project-ref.supabase.co"
+
+[[routes]]
+pattern = "api.example.invalid/reader/*"
+zone_name = "example.invalid"
+
+[browser]
+binding = "BROWSER"
+
+# SUPABASE_JWT_SECRET checks a signed-in session on /parse and /save;
+# SUPABASE_SERVICE_ROLE_KEY lets /save write the article and read a save token's
+# digest. Both are stored as Wrangler secrets:
+#   wrangler secret put SUPABASE_JWT_SECRET --config workers/reader-api/wrangler.toml
+#   wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config workers/reader-api/wrangler.toml

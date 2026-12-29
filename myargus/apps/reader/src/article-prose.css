@@ -1,0 +1,66 @@
+/*
+ * Article body colours from the theme's own tokens. The typography plugin's presets are
+ * fixed grays (and `prose-invert` a second fixed set), so they cannot follow the theme or
+ * the reading theme. Mapping its variables to the tokens makes the article follow both
+ * without an invert class. The reading theme colours themselves are the `theme-reading`
+ * item (index.css), set on the app root.
+ */
+.article-prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-lead: var(--muted-foreground);
+  --tw-prose-links: var(--primary);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-counters: var(--muted-foreground);
+  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-captions: var(--muted-foreground);
+  --tw-prose-kbd: var(--foreground);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-pre-code: var(--foreground);
+  --tw-prose-pre-bg: var(--muted);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}
+
+.article-prose img {
+  max-width: 100%;
+  height: auto;
+}
+.article-prose img[data-image-error="true"] {
+  display: none;
+}
+
+/*
+ * Line height for the article body. Text size is the inline font-size on the body
+ * (headings scale from it); line spacing is --reading-line-height. The reading theme
+ * supplies the background, text, link, code and highlight colours from the root.
+ */
+.article-reading {
+  line-height: var(--reading-line-height, 1.75);
+}
+.article-reading p,
+.article-reading li,
+.article-reading blockquote,
+.article-reading dd {
+  line-height: var(--reading-line-height, 1.75);
+}
+
+.article-reading mark.reader-highlight {
+  background-color: var(--reading-highlight-bg);
+  color: var(--reading-highlight-fg);
+  border-radius: 0.15em;
+  padding: 0.05em 0.1em;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.article-reading mark.reader-highlight[data-has-note="true"] {
+  border-bottom: 2px solid var(--reading-highlight-border);
+}
+.article-reading mark.reader-highlight:focus-visible {
+  outline: 2px solid var(--reading-highlight-border);
+  outline-offset: 2px;
+}

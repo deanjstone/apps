@@ -1,0 +1,30 @@
+name = "ops-ui"
+main = "src/index.ts"
+compatibility_date = "2026-03-24"
+
+# No `route`, `routes` or `custom_domain` here, and no workers.dev address: the edge registry
+# (edge/apps.yaml) is the only owner of hostnames (ADR-012, decision 6), and a workers.dev URL would
+# be a way round Cloudflare Access.
+workers_dev = false
+preview_urls = false
+
+[assets]
+binding = "ASSETS"
+# The ops UI build, copied here by the cutover ticket. Not committed.
+directory = "./dist"
+not_found_handling = "single-page-application"
+# Every request reaches the Worker first: `/api/*` must not fall to the SPA fallback, and the
+# shell files get their no-store header here.
+run_worker_first = true
+
+# The ops hub behind the self-hosted tunnel. Open beta (free, no SLA). Needs cloudflared 2025.7.0+
+# with QUIC, which self-hosted has (spike issue).
+[[vpc_services]]
+binding = "HUB"
+# Created by the owner with `wrangler vpc service create` (the cutover ticket lists the command);
+# replace with the service id it prints before the first deploy.
+service_id = "REPLACE_WITH_VPC_SERVICE_ID"
+remote = true
+
+# Secret, set with `wrangler secret put` (not created by this ticket):
+#   EDGE_SECRET   the per-app shared secret; the hub checks it in X-Edge-Secret

@@ -1,0 +1,33 @@
+// sparky Worker: serves the built app from ./dist and the household dataset from R2, behind
+// Cloudflare Access. Nothing here is live until a promotion runs .github/workflows/deploy.yml.
+//
+// Each name between double at-signs is a Bitwarden Secrets Manager key. scripts/render-wrangler.ts
+// fills them at deploy time into the gitignored wrangler.deploy.jsonc. Deployed as it stands, the
+// Worker refuses every request.
+{
+  "name": "sparky",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+
+  // Only the custom domain reaches the Worker, and Cloudflare Access is attached to it.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sparky.example.invalid", "custom_domain": true }],
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker checks the Access token on every request, assets included.
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+
+  "r2_buckets": [{ "binding": "DATA", "bucket_name": "sparky-data" }],
+
+  "vars": {
+    // `<team>.cloudflareaccess.com`
+    "ACCESS_TEAM_DOMAIN": "@@SPARKY_ACCESS_TEAM_DOMAIN@@",
+    // The Access application's Audience (AUD) tag.
+    "ACCESS_AUD": "@@SPARKY_ACCESS_AUD@@"
+  }
+}

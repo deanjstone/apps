@@ -1,0 +1,30 @@
+name: Fixture
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Single line
+        run: echo single-ran
+
+      - name: Block
+        env:
+          GREETING: hello
+          FROM_EXPR: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$FROM_EXPR" ]]; then
+            echo "block-ran $GREETING"
+          fi
+          echo "out=1" >> "$GITHUB_OUTPUT"
+
+      - name: Expression
+        run: echo expr-ran ${{ steps.scope.outputs.filters }} end
+
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Not the build job
+        run: echo deploy-job-ran

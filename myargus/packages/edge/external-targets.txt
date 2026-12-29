@@ -1,0 +1,10 @@
+# Registry targets whose code is deployed from another repo, so this repo has no wrangler config for them
+# (ADR-012; the completeness check in docs/new-app-recipe.md).
+# One per line: <pages|worker> <target>  # <where its code lives>. The reason after the # is required.
+# A line excuses only "a serving entry (live, alias, redirect) needs a wrangler config in this repo".
+# It goes stale, and fails the check, once this repo has the config or no entry in edge/apps.yaml
+# targets it any more, so the list only shrinks. Migration phase 0 needs a line here for each entry it
+# flips to live whose code is not in this repo.
+worker argus-email  # deployed from the email repo, not this monorepo
+worker argus-watchtower-api  # deployed from the private-repo repo, not this monorepo
+pages budget  # deployed from another repo, not this monorepo
