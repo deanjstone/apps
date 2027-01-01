@@ -10,6 +10,8 @@ overrides:
   ws: ^8.23.0
   zod: ^4.6.6
   postcss-selector-parser: ^7.1.8
+  # GHSA-69rp-mmxg-f33g (medium): minimatch <= 11.0.22 DFA cache eviction bypass. First patched 11.x is 11.0.23.
+  'minimatch@11': ^11.0.23
 
 allowBuilds:
   esbuild: true
