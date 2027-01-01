@@ -1,0 +1,8 @@
+# Vendored from deanjstone/machine-room scripts/ci. Never edit these scripts here: run
+# scripts/sync-release-scripts.sh from machine-room against this repo, which rewrites them and
+# this lock. release-scripts-check.sh fails CI on a copy that differs from it.
+source deanjstone/machine-room d3f96f1a19672af2497ddbe7567d6add03e33ec1
+f63871d7771342a51756af86c838959d7f3c9ee225482819adcb52a33104d4d4  release-gate.sh
+086a676015cb96f8d497ed3436afb5c9bfa9709de0c3085c4f0d5cf27bdbd5ba  release-proof.sh
+a0218e21372b6d69505726c1b6eb799c1f63fba9fda6c7a36605138a38053e58  release-scripts-check.sh
+d716c913b298ad2718b3855ded79980a619aa66075f8074a8f84fb2a8630096d  release-with-retry.sh
