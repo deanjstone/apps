@@ -7,7 +7,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run && node --test ../../supabase/functions/low-stock-alert/guard.test.ts"
   },
   "dependencies": {
     "defuddle": "^0.19.1",

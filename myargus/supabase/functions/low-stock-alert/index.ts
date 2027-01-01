@@ -1,4 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { isAuthorizedCaller, telegramCode } from './guard.ts'
 
 interface Product {
   id: string
@@ -9,11 +10,18 @@ interface Product {
   min_quantity: number
 }
 
-Deno.serve(async (_req: Request) => {
+Deno.serve(async (req: Request) => {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
-  // JWT verification is handled by the edge runtime (verify_jwt: true in deno.json)
+  // The platform's verify_jwt only proves a valid Supabase key, and the anon key is a
+  // valid key. Only a service-role caller (the daily pg_cron job) may trigger the alert.
+  if (!isAuthorizedCaller(req.headers.get('Authorization'), serviceRoleKey)) {
+    return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    })
+  }
 
   const telegramToken = Deno.env.get('TELEGRAM_BOT_TOKEN')
   const chatId = Deno.env.get('TELEGRAM_CHAT_ID')
@@ -69,10 +77,13 @@ Deno.serve(async (_req: Request) => {
     byUser.set(product.user_id, group)
   }
 
+  // Name and unit are user input sent as HTML: the name is set in code, so a pasted URL
+  // stays text, and the unit is escaped inside it.
   function formatProduct(p: Product): string {
-    const qty = p.unit ? `${p.quantity} ${p.unit}` : `${p.quantity}`
-    const min = p.unit ? `${p.min_quantity} ${p.unit}` : `${p.min_quantity}`
-    return `• ${p.name}: ${qty} (min ${min})`
+    const unit = p.unit ? ` ${telegramCode(p.unit)}` : ''
+    const qty = `${p.quantity}${unit}`
+    const min = `${p.min_quantity}${unit}`
+    return `• ${telegramCode(p.name)}: ${qty} (min ${min})`
   }
 
   const telegramApiUrl = `https://api.telegram.org/bot${telegramToken}/sendMessage`
