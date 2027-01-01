@@ -18,7 +18,7 @@ test("normalizes localized reply subjects but only treats replies as fallback ca
   assert.equal(hasReplyPrefix("Fwd: Refund request"), false);
 });
 
-test("prefers Reply-To over From and flattens address groups", () => {
+test("a reply goes to From, never to a Reply-To the composer does not show", () => {
   const message = {
     from: { name: "Forms", address: "no-reply@example.com" },
     replyTo: [
@@ -26,9 +26,17 @@ test("prefers Reply-To over From and flattens address groups", () => {
       { name: "Supporters", group: [{ name: "Other", address: "other@example.com" }] },
     ],
   };
-  assert.deepEqual(replyRecipients(message), ["customer@example.com", "other@example.com"]);
+  assert.deepEqual(replyRecipients(message), ["no-reply@example.com"]);
   assert.equal(addressOf(message.from), "no-reply@example.com");
   assert.deepEqual(addressesOf(message.replyTo), ["customer@example.com", "other@example.com"]);
+});
+
+test("a forged Reply-To cannot redirect a reply away from the visible sender", () => {
+  const forged = {
+    from: { name: "Bank", address: "bank@example.com" },
+    replyTo: [{ name: "Attacker", address: "attacker@example.net" }],
+  };
+  assert.deepEqual(replyRecipients(forged), ["bank@example.com"]);
 });
 
 test("recognizes automated mail without blocking normal Auto-Submitted: no", () => {
