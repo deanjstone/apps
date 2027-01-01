@@ -28,6 +28,9 @@ overrides:
   # patched line is 14.x (advisory range >= 13.0.5 <= 14.0.5). Reached via workbox-build.
   'glob@11': '^14.0.6'
   'minimatch@10': '^11.0.1'
+  # GHSA-69rp-mmxg-f33g (medium): DFA cache eviction bypass retains memory in minimatch
+  # <= 11.0.22. First patched 11.x is 11.0.23. Reached via @isaacs/nonrecursive-glob-match.
+  'minimatch@11': '^11.0.23'
   'brace-expansion@1': '^1.1.21'
   'brace-expansion@2': '^2.1.7'
   'brace-expansion@5': '^5.0.12'
