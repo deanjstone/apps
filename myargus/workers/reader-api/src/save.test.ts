@@ -7,6 +7,7 @@ const env = {
   SUPABASE_URL: 'https://project.supabase.test',
   SUPABASE_SERVICE_ROLE_KEY: 'service-key',
   ENVIRONMENT: 'test',
+  ALLOWED_USER_IDS: 'user-1',
 }
 
 const nowSeconds = () => Math.floor(Date.now() / 1000)
@@ -159,6 +160,22 @@ describe('POST /save', () => {
       expect(upsert.body).not.toHaveProperty('is_favorite')
     }
     expect(upserts[1].body).toEqual(upserts[0].body)
+  })
+
+  it('refuses a signed-in Supabase user who is not on the owner allowlist', async () => {
+    const { fetchSpy } = stubSupabase({})
+    const stranger = await sign({ sub: 'user-2', role: 'authenticated', exp: nowSeconds() + 3600 }, env.SUPABASE_JWT_SECRET)
+    const res = await save(`Bearer ${stranger}`)
+    expect(res.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('refuses a save token whose owner is not on the allowlist', async () => {
+    const { fetchSpy } = stubSupabase({ tokenRows: [{ id: 'token-2', user_id: 'user-2' }] })
+    const res = await save(`Bearer ${TOKEN}`)
+    expect(res.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalledWith('https://example.com/post', expect.anything())
+    expect(fetchSpy.mock.calls.some(([input]) => String(input).includes('/rest/v1/articles?'))).toBe(false)
   })
 
   it('saves with a signed-in Supabase session, as the paste dialog does', async () => {
