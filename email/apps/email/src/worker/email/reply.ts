@@ -111,11 +111,7 @@ export async function sendReplyAttempt(
     throw new ReplyIntentError("No inbound message to reply to", 400);
   }
 
-  const recipients = parseAddresses(lastInbound.reply_to_addresses);
-  if (recipients.length === 0) recipients.push(lastInbound.from_address);
-  if (recipients.length > 20) {
-    throw new ReplyIntentError("Reply has too many recipients", 400);
-  }
+  const recipients = [lastInbound.from_address];
   if (
     intent.expectedRecipients &&
     !sameAddresses(recipients, intent.expectedRecipients)

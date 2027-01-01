@@ -284,7 +284,7 @@ export async function getConversation(env: InboxDataEnv, id: number, limit: numb
       to: parseAddressList(message.to_addresses),
       reply_target:
         message.direction === "inbound"
-          ? resolvedReplyTarget(message.reply_to_addresses, message.from_address)
+          ? resolvedReplyTarget(message.from_address)
           : [],
       subject: message.subject,
       text: message.text_body ?? "",
@@ -316,9 +316,9 @@ function parseAddressList(raw: string): string[] {
   }
 }
 
-function resolvedReplyTarget(raw: string, from: string): string[] {
-  const replyTo = parseAddressList(raw);
-  return replyTo.length > 0 ? replyTo : [from];
+/** The reply target is the visible sender; Reply-To is not shown in the composer, so it is never a target. */
+function resolvedReplyTarget(from: string): string[] {
+  return [from];
 }
 
 function escapeLike(value: string): string {

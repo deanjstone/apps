@@ -25,9 +25,8 @@ export function addressesOf(addresses: Address[] | undefined): string[] {
   );
 }
 
-export function replyRecipients(message: Pick<Email, "replyTo" | "from">): string[] {
-  const replyTo = addressesOf(message.replyTo);
-  if (replyTo.length > 0) return [...new Set(replyTo)];
+/** Replies go to the visible sender. Reply-To is ignored: the composer shows only "Replying from", so a Reply-To would hide the recipient. */
+export function replyRecipients(message: Pick<Email, "from">): string[] {
   const from = addressOf(message.from);
   return from ? [from] : [];
 }
