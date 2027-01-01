@@ -43,7 +43,9 @@ overrides:
   cross-spawn: '^7.1.0'
   # GHSA-37g9-w4hg-h9qr (high): ws allows unbounded automatic pong responses, a memory exhaustion
   # DoS. Reached via miniflare (lockfile held 8.21.0).
-  ws: '^8.23.0'
+  # GHSA-25qv-j4h4-x525 (high): ws event loop blocking when parsing frames, first patched 8.23.4.
+  # Reached via miniflare (lockfile held 8.23.1).
+  ws: '^8.23.4'
   # GHSA-6jpm-p5cq-9q44: terser >= 5.0.0 < 5.51.3 leaks input sourcemap sourcesContent.
   # Reached via the terser 5.48.0 lock entry.
   terser: '^5.51.3'
