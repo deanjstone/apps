@@ -27,10 +27,17 @@ export async function verifySupabaseJwtSubject(
     const { alg } = decode(token).header
     const payload = await verifyForAlgorithm(token, alg, config)
     if (typeof payload?.exp !== 'number') return null
+    if (payload.role !== 'authenticated') return null
     return typeof payload.sub === 'string' && payload.sub ? payload.sub : null
   } catch {
     return null
   }
+}
+
+// Comma-separated Supabase user ids allowed to use the reader (the owner). Empty or
+// unset admits nobody, so the Worker fails closed until the secret is set.
+export function parseAllowedUserIds(raw: string | undefined): Set<string> {
+  return new Set((raw ?? '').split(',').map((id) => id.trim()).filter((id) => id.length > 0))
 }
 
 async function verifyForAlgorithm(token: string, alg: string, { jwtSecret, jwksUri }: AuthConfig) {

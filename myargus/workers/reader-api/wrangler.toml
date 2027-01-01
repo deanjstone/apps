@@ -16,6 +16,8 @@ binding = "BROWSER"
 
 # SUPABASE_JWT_SECRET checks a signed-in session on /parse and /save;
 # SUPABASE_SERVICE_ROLE_KEY lets /save write the article and read a save token's
-# digest. Both are stored as Wrangler secrets:
+# digest; ALLOWED_USER_IDS is the owner's Supabase user id (comma-separated). Only
+# that user may read or save, and an unset value admits nobody. All are Wrangler secrets:
 #   wrangler secret put SUPABASE_JWT_SECRET --config workers/reader-api/wrangler.toml
 #   wrangler secret put SUPABASE_SERVICE_ROLE_KEY --config workers/reader-api/wrangler.toml
+#   wrangler secret put ALLOWED_USER_IDS --config workers/reader-api/wrangler.toml

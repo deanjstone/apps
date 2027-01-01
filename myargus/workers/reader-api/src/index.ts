@@ -1,6 +1,6 @@
 import { Hono, type Context } from 'hono'
 import { cors } from 'hono/cors'
-import { verifySupabaseJwtSubject } from './auth'
+import { parseAllowedUserIds, verifySupabaseJwtSubject } from './auth'
 import { extractArticle, extractMarkdown } from './extract'
 import { findToken, labelArticle, saveArticle, SupabaseError, touchToken, type SupabaseAdmin } from './supabase'
 import { appUrl } from '@/lib/links'
@@ -9,6 +9,8 @@ type Env = {
   SUPABASE_JWT_SECRET: string
   SUPABASE_URL: string
   SUPABASE_SERVICE_ROLE_KEY: string
+  // Comma-separated Supabase user ids allowed to read and save (the owner).
+  ALLOWED_USER_IDS: string
   ENVIRONMENT: string
   BROWSER: BrowserRun
 }
@@ -22,6 +24,17 @@ function authConfig(c: { env: Env }) {
     jwtSecret: c.env.SUPABASE_JWT_SECRET,
     jwksUri: c.env.SUPABASE_URL ? `${c.env.SUPABASE_URL}/auth/v1/.well-known/jwks.json` : undefined,
   }
+}
+
+// The one gate for a signed-in Supabase session: a valid `authenticated` token whose
+// subject is on the owner allowlist. Returns the subject, or null to refuse.
+async function allowedSubject(c: { env: Env }, authorization: string | undefined): Promise<string | null> {
+  const subject = await verifySupabaseJwtSubject(authorization, authConfig(c))
+  return subject !== null && parseAllowedUserIds(c.env.ALLOWED_USER_IDS).has(subject) ? subject : null
+}
+
+function isAllowedUser(c: { env: Env }, userId: string): boolean {
+  return parseAllowedUserIds(c.env.ALLOWED_USER_IDS).has(userId)
 }
 
 function admin(c: { env: Env }): SupabaseAdmin {
@@ -98,7 +111,7 @@ app.use(
 app.get('/health', (c) => c.json({ ok: true }))
 
 app.post('/parse', async (c) => {
-  if ((await verifySupabaseJwtSubject(c.req.header('Authorization'), authConfig(c))) === null) {
+  if ((await allowedSubject(c, c.req.header('Authorization'))) === null) {
     return c.json({ error: 'Unauthorized' }, 401)
   }
 
@@ -133,13 +146,13 @@ app.post('/save', async (c) => {
     } catch {
       return c.json({ error: 'Save is unavailable' }, 503)
     }
-    if (!token) return c.json({ error: 'Unauthorized' }, 401)
+    if (!token || !isAllowedUser(c, token.userId)) return c.json({ error: 'Unauthorized' }, 401)
     userId = token.userId
     // Best effort: a failed touch never costs the save, but Settings still shows
     // whether the Shortcut has reached the Worker. It runs beside the save, not before it.
     keepAlive(c, touchToken(admin(c), token.id).catch(() => undefined))
   } else {
-    const subject = await verifySupabaseJwtSubject(authorization, authConfig(c))
+    const subject = await allowedSubject(c, authorization)
     if (!subject) return c.json({ error: 'Unauthorized' }, 401)
     userId = subject
   }

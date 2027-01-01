@@ -2,7 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { sign } from 'hono/jwt'
 import app from './index'
 
-const env = { SUPABASE_JWT_SECRET: 'test-secret', SUPABASE_URL: 'https://project.supabase.test', ENVIRONMENT: 'test' }
+const env = {
+  SUPABASE_JWT_SECRET: 'test-secret',
+  SUPABASE_URL: 'https://project.supabase.test',
+  ENVIRONMENT: 'test',
+  ALLOWED_USER_IDS: 'user-1',
+}
 const jwksUrl = `${env.SUPABASE_URL}/auth/v1/.well-known/jwks.json`
 
 const nowSeconds = () => Math.floor(Date.now() / 1000)
@@ -32,6 +37,53 @@ describe('GET /health', () => {
     const res = await app.request('/reader/health', {}, env)
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ ok: true })
+  })
+})
+
+describe('owner allowlist on /parse', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  const parseAs = async (authorization: string, testEnv: object = env) => {
+    const fetchSpy = vi.fn().mockResolvedValue({ ok: true, status: 200, text: async () => '<html></html>' })
+    vi.stubGlobal('fetch', fetchSpy)
+    const res = await app.request(
+      '/reader/parse',
+      {
+        method: 'POST',
+        headers: new Headers({ 'Content-Type': 'application/json', Authorization: authorization }),
+        body: JSON.stringify({ url: 'https://example.com/post' }),
+      },
+      testEnv,
+    )
+    return { res, fetchSpy }
+  }
+
+  it('refuses a signed-in user who is not on ALLOWED_USER_IDS', async () => {
+    const stranger = await sign({ sub: 'user-2', role: 'authenticated', exp: nowSeconds() + 3600 }, env.SUPABASE_JWT_SECRET)
+    const { res, fetchSpy } = await parseAs(`Bearer ${stranger}`)
+    expect(res.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('refuses the public anon key, a validly signed token with role anon', async () => {
+    const anonKey = await sign({ sub: 'user-1', role: 'anon', exp: nowSeconds() + 3600 }, env.SUPABASE_JWT_SECRET)
+    const { res, fetchSpy } = await parseAs(`Bearer ${anonKey}`)
+    expect(res.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('fails closed when ALLOWED_USER_IDS is unset', async () => {
+    const { res, fetchSpy } = await parseAs(`Bearer ${await validToken()}`, { ...env, ALLOWED_USER_IDS: undefined })
+    expect(res.status).toBe(401)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('admits the owner when the allowlist holds several ids', async () => {
+    const second = await sign({ sub: 'user-2', role: 'authenticated', exp: nowSeconds() + 3600 }, env.SUPABASE_JWT_SECRET)
+    const { res } = await parseAs(`Bearer ${second}`, { ...env, ALLOWED_USER_IDS: 'user-1, user-2' })
+    expect(res.status).not.toBe(401)
   })
 })
 
@@ -136,7 +188,7 @@ describe('POST /parse', () => {
       it('accepts a token signed by a key in the project JWKS', async () => {
         const { privateKey, publicKey } = await generateEs256Key()
         const fetchSpy = stubFetch(await jwksResponse(publicKey))
-        const res = await post(await signEs256(privateKey, { sub: 'user-1', exp: nowSeconds() + 3600 }))
+        const res = await post(await signEs256(privateKey, { sub: 'user-1', role: 'authenticated', exp: nowSeconds() + 3600 }))
         expect(res.status).toBe(502)
         expect(fetchSpy).toHaveBeenCalledWith('https://example.com/post', expect.anything())
       })
@@ -145,7 +197,7 @@ describe('POST /parse', () => {
         const trusted = await generateEs256Key()
         const attacker = await generateEs256Key()
         const fetchSpy = stubFetch(await jwksResponse(trusted.publicKey))
-        const res = await post(await signEs256(attacker.privateKey, { sub: 'user-1', exp: nowSeconds() + 3600 }))
+        const res = await post(await signEs256(attacker.privateKey, { sub: 'user-1', role: 'authenticated', exp: nowSeconds() + 3600 }))
         expect(res.status).toBe(401)
         expect(fetchSpy).not.toHaveBeenCalledWith('https://example.com/post', expect.anything())
       })
