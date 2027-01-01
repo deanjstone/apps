@@ -188,14 +188,14 @@ overrides:
   body-parser: ^2.4.0
   browserslist: ^4.28.7
   cross-spawn: ^7.1.0
-  brace-expansion: ^5.0.12
+  brace-expansion: ^5.1.6
   fast-uri: ^3.1.9
   handlebars: 4.7.10
   happy-dom: ^21.0.4
   hono: ^4.13.16
   ip-address: ^10.7.4
   js-yaml: ^4.3.2
-  minimatch: ^11.0.23
+  minimatch: ^11.0.25
   nanoid: ^3.3.18
   postcss: ^8.5.23
   postcss-selector-parser: ^7.1.6
@@ -1172,8 +1172,8 @@ packages:
   bottleneck@2.19.5:
     resolution: {integrity: sha512-VHiNCbI1lKdl44tGrhNfU3lup0Tj/ZBMJB5/2ZbNXRCPuRCO7ed2mgcK4r17y+KB2EfuYuRaVlwNbAeaWGSpbw==}
 
-  brace-expansion@5.1.2:
-    resolution: {integrity: sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==}
+  brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
     engines: {node: 20 || >=22}
 
   braces@3.0.3:
@@ -3737,7 +3737,7 @@ snapshots:
 
   bottleneck@2.19.5: {}
 
-  brace-expansion@5.1.2:
+  brace-expansion@5.1.6:
     dependencies:
       balanced-match: 4.0.4
 
@@ -4483,7 +4483,7 @@ snapshots:
   minimatch@11.0.31:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.14
-      brace-expansion: 5.1.2
+      brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
 
